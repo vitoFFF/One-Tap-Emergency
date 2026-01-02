@@ -5,7 +5,6 @@ import { SymbolWeight, SymbolViewProps } from 'expo-symbols';
 import { ComponentProps } from 'react';
 import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
 
-type IconMapping = Record<SymbolViewProps['name'], ComponentProps<typeof MaterialIcons>['name']>;
 type IconSymbolName = keyof typeof MAPPING;
 
 /**
@@ -18,7 +17,15 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
-} as IconMapping;
+  'cross.fill': 'local-hospital',
+  'flame.fill': 'local-fire-department',
+  'lifebuoy.fill': 'shield', // Rescue fallback
+  'shield.fill': 'shield',
+  'person.crop.circle.fill': 'account-circle',
+  'plus.circle.fill': 'add-circle',
+  'phone.fill': 'phone',
+  'trash.fill': 'delete',
+} as const;
 
 /**
  * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.
